@@ -242,18 +242,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-quick-pct.smart-chip {
-      border-color: #99f6e4;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
     .btn-quick-pct:active {
       transform: scale(0.98);
-    }
-    .auto-tip-hint {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 5px;
     }
     .action-row {
       display: grid;
@@ -315,13 +305,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 16px;
+      font-size: 15px;
       padding: 4px 0;
-      gap: 6px;
+      gap: 4px;
+    }
+    .mini-line span:first-child {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .mini-line span:last-child {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .net-highlight {
       margin-top: 2px;
@@ -696,12 +691,11 @@
               <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
               <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
               <div class="quick-pct-row">
-                <button class="btn-quick-pct smart-chip" id="smartTipBtn" type="button" data-tip-mode="avg">Auto</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="15">15%</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="20">20%</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="25">25%</button>
+                <button class="btn-quick-pct" type="button" data-tip-pct="30">30%</button>
               </div>
-              <div class="auto-tip-hint" id="autoTipHint">Tự gợi ý tip theo lịch sử: --%</div>
             </div>
             <div class="col-rate">
               <label for="tipPct" id="tipPctLabel">% Thực lãnh</label>
@@ -817,10 +811,6 @@
         cutPrefix: "Trừ",
         tipLabel: "Tiền tip ($)",
         tipPlaceholder: "vd: 20",
-        autoTipHint: (pct) =>
-          pct !== null
-            ? `Tự tính tip theo lịch sử của bạn: ${pct}% trên tiền DV`
-            : "Tự tính tip: chưa đủ dữ liệu lịch sử (dùng 20%)",
         saveBtn: "TÍNH TIỀN & LƯU",
         clearInputBtn: "Xóa",
         curTitle: "Lượt này",
@@ -885,10 +875,6 @@
         cutPrefix: "Cut",
         tipLabel: "Tip ($)",
         tipPlaceholder: "e.g. 20",
-        autoTipHint: (pct) =>
-          pct !== null
-            ? `Auto tip from your history: ${pct}% of service`
-            : "Auto tip: not enough history yet (uses 20%)",
         saveBtn: "CALCULATE & SAVE",
         clearInputBtn: "Clear",
         curTitle: "This Turn",
@@ -961,18 +947,6 @@
         tNet,
         net: roundCents(sNet + tNet)
       };
-    }
-
-    function computeLearnedTipPct(allRows) {
-      const validRatios = (allRows || [])
-        .filter(r => (Number(r.service) || 0) > 0 && (Number(r.tip) || 0) > 0)
-        .slice(0, 20)
-        .map(r => ((Number(r.tip) || 0) / (Number(r.service) || 1)) * 100)
-        .filter(p => p > 0 && p <= 100);
-
-      if (!validRatios.length) return null;
-      const sum = validRatios.reduce((acc, v) => acc + v, 0);
-      return Math.round((sum / validRatios.length) * 10) / 10;
     }
 
     function detectTicketFlags(item, allDayItems) {
@@ -1202,7 +1176,6 @@
       document.getElementById("servicePctLabel").textContent = L.pctLabel;
       document.getElementById("tipLabel").textContent = L.tipLabel;
       document.getElementById("tipAmt").placeholder = L.tipPlaceholder;
-      document.getElementById("tipPctLabel").textContent = L.pctLabel;
       document.getElementById("saveBtn").textContent = L.saveBtn;
       document.getElementById("clearInputBtn").textContent = L.clearInputBtn;
       document.getElementById("curTitle").textContent = L.curTitle;
@@ -1345,13 +1318,6 @@
       const pct = currentPct();
       savePct(pct);
 
-      const allRows = loadEntries();
-      const learnedTipPct = computeLearnedTipPct(allRows);
-      const effectiveAutoTipPct = learnedTipPct !== null ? learnedTipPct : 20;
-      document.getElementById("smartTipBtn").textContent =
-        learnedTipPct !== null ? `${learnedTipPct}%` : "Auto";
-      document.getElementById("autoTipHint").textContent = L.autoTipHint(learnedTipPct);
-
       const sCutPct = 100 - pct.servicePct;
       const tCutPct = 100 - pct.tipPct;
 
@@ -1373,6 +1339,7 @@
       document.getElementById("curDetailNote").textContent =
         `${L.detailServiceShort} (${pct.servicePct}%): ${money(curCalc.sNet)} | ${L.detailTipShort} (${pct.tipPct}%): ${money(curCalc.tNet)}`;
 
+      const allRows = loadEntries();
       const todayRows = allRows.filter(x => x.date === today);
       let sumS = 0, sumT = 0, sumTodayNet = 0;
 
@@ -1565,8 +1532,6 @@
       if (activeTab === "report") {
         requestAnimationFrame(() => drawEarningsChart(dayGroups));
       }
-
-      window.__effectiveAutoTipPct = effectiveAutoTipPct;
     }
 
     function toggleDay(dateStr) {
@@ -1626,20 +1591,11 @@
       btn.addEventListener("click", () => {
         const pctVal = parseFloat(btn.getAttribute("data-tip-pct")) || 0;
         const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
+        if (svcVal <= 0) return;
         const tipInput = document.getElementById("tipAmt");
-        const calcTip = roundCents(svcVal * (pctVal / 100));
-        tipInput.value = String(calcTip);
+        tipInput.value = String(roundCents(svcVal * (pctVal / 100)));
         render();
       });
-    });
-
-    document.getElementById("smartTipBtn").addEventListener("click", () => {
-      const pctVal = Number(window.__effectiveAutoTipPct) || 20;
-      const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
-      const tipInput = document.getElementById("tipAmt");
-      const calcTip = roundCents(svcVal * (pctVal / 100));
-      tipInput.value = String(calcTip);
-      render();
     });
 
     document.getElementById("tabCalcBtn").addEventListener("click", () => {
