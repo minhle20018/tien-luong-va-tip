@@ -6,7 +6,7 @@
   <title>Service & Tip Calculator</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
@@ -25,40 +25,52 @@
     }
     body {
       margin: 0;
-      padding: 10px;
-      background: var(--bg);
+      padding: 14px 12px;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
       color: var(--ink);
+      display: flex;
+      justify-content: center;
     }
     .wrap {
+      width: 100%;
       max-width: 440px;
-      margin: 0 auto;
+      min-height: calc(100dvh - 28px);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      flex: 1;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 12px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     .top-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
     }
     .brand-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--line);
       flex-shrink: 0;
@@ -66,7 +78,7 @@
     }
     h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.2px;
       white-space: nowrap;
@@ -75,7 +87,7 @@
     }
     .head-actions {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .btn-lang,
@@ -83,17 +95,17 @@
       border: 1px solid #cbd5e1;
       background: var(--soft);
       color: var(--ink);
-      border-radius: 7px;
-      padding: 4px 8px;
+      border-radius: 8px;
+      padding: 5px 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .meta-line {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
-      margin-bottom: 8px;
+      margin-top: 4px;
+      margin-bottom: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -104,45 +116,45 @@
       gap: 6px;
       background: var(--soft);
       padding: 4px;
-      border-radius: 9px;
-      margin-bottom: 9px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
     .tab-btn {
       border: none;
       background: transparent;
       color: #475569;
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 12px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
     .tab-btn.active {
       background: var(--card);
       color: var(--primary);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
     .add-bar {
       display: flex;
-      gap: 5px;
-      margin-bottom: 8px;
-      padding: 7px;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px;
       background: var(--soft);
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
     }
     .add-bar input {
-      padding: 6px 8px;
-      font-size: 12px;
+      padding: 7px 9px;
+      font-size: 13px;
       background: var(--card);
     }
     .btn-ok-mini {
       border: none;
       background: var(--primary);
       color: #ffffff;
-      border-radius: 7px;
-      padding: 0 10px;
-      font-size: 11px;
+      border-radius: 8px;
+      padding: 0 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -151,37 +163,37 @@
       border: 1px solid #fecaca;
       background: var(--danger-bg);
       color: var(--danger);
-      border-radius: 7px;
-      padding: 0 8px;
-      font-size: 11px;
+      border-radius: 8px;
+      padding: 0 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
     .split-row {
       display: grid;
-      grid-template-columns: 1fr 96px;
-      gap: 8px;
+      grid-template-columns: 1fr 98px;
+      gap: 10px;
       align-items: start;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .col-main label,
     .col-rate label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #334155;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     input[type="number"],
     input[type="date"],
     input[type="text"] {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      background: var(--bg);
+      border-radius: 9px;
+      font-size: 15px;
+      background: #f8fafc;
       color: var(--ink);
     }
     input:focus {
@@ -190,54 +202,70 @@
       background: var(--card);
     }
     .rate-hint {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 4px;
     }
     .btn-save {
       width: 100%;
-      padding: 10px;
+      padding: 12px;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
       cursor: pointer;
     }
     .btn-save:hover {
       background: var(--primary-hover);
     }
+    .btn-reset-input {
+      padding: 0 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: var(--soft);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
     .stat-box {
-      background: var(--bg);
+      background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 11px;
     }
     .stat-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #1e3a8a;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .mini-line {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      padding: 2px 0;
+      font-size: 13px;
+      padding: 3px 0;
     }
     .sub-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 7px;
-      padding-top: 6px;
+      margin-top: 9px;
+      padding-top: 8px;
       border-top: 1px solid var(--soft);
       white-space: nowrap;
       overflow: hidden;
@@ -255,7 +283,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       gap: 8px;
     }
     .box-title {
@@ -270,7 +298,7 @@
       background: var(--soft);
       color: #334155;
       border-radius: 7px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -279,25 +307,25 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .range-grid label {
       display: block;
       font-size: 11px;
       font-weight: 600;
       color: #475569;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .range-summary {
-      background: var(--bg);
+      background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
       font-size: 12px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .range-summary-top {
       display: flex;
@@ -312,9 +340,9 @@
     }
     .day-card {
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 10px;
-      margin-bottom: 7px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
       background: var(--card);
     }
     .day-card:last-child {
@@ -324,7 +352,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .day-date {
       font-weight: 700;
@@ -348,23 +376,23 @@
       background: var(--edit-bg);
       color: var(--primary);
       border-radius: 6px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
     }
     .day-details {
-      margin-top: 7px;
-      padding-top: 7px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
     .entry-row {
-      background: var(--bg);
-      border-radius: 7px;
-      padding: 7px 9px;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 12px;
       display: flex;
       justify-content: space-between;
@@ -381,7 +409,7 @@
       background: var(--edit-bg);
       color: var(--primary);
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -391,7 +419,7 @@
       background: var(--danger-bg);
       color: var(--danger);
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -399,7 +427,7 @@
     .edit-box {
       background: var(--soft);
       border: 1px solid #93c5fd;
-      border-radius: 7px;
+      border-radius: 8px;
       padding: 8px;
       font-size: 12px;
     }
@@ -430,7 +458,7 @@
       background: var(--accent);
       color: #ffffff;
       border-radius: 6px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -440,7 +468,7 @@
       background: var(--card);
       color: #334155;
       border-radius: 6px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -454,7 +482,7 @@
       text-align: center;
       font-size: 11px;
       color: var(--muted);
-      padding: 2px 0 4px 0;
+      padding: 4px 0 2px 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -463,115 +491,120 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
-      <div class="top-head">
-        <div class="brand-left">
-          <img
-            src="./logo.jpg"
-            alt="VMAH Logo"
-            class="brand-logo"
-            onerror="this.style.display='none'"
-          />
-          <h1 id="appTitle">Tính Tiền Dịch Vụ & Tip</h1>
+    <div class="main-stack">
+      <div class="card">
+        <div class="top-head">
+          <div class="brand-left">
+            <img
+              src="./logo.jpg"
+              alt="VHMA Tech Logo"
+              class="brand-logo"
+              onerror="this.style.display='none'"
+            />
+            <h1 id="appTitle">Tính Tiền Dịch Vụ & Tip</h1>
+          </div>
+          <div class="head-actions">
+            <button class="btn-lang" id="langBtn" type="button">EN</button>
+            <button class="btn-add" id="addBtn" type="button">Add</button>
+          </div>
         </div>
-        <div class="head-actions">
-          <button class="btn-lang" id="langBtn" type="button">EN</button>
-          <button class="btn-add" id="addBtn" type="button">Add</button>
+        <div class="meta-line" id="metaLine">Ngày: --/--/----</div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tabCalcBtn" type="button">Tính tiền</button>
+          <button class="tab-btn" id="tabReportBtn" type="button">Báo cáo</button>
+        </div>
+
+        <div class="add-bar" id="addBar" style="display:none;">
+          <input type="text" id="placeInput" placeholder="Tên tiệm" />
+          <input type="text" id="workerInput" placeholder="Tên thợ" />
+          <button class="btn-ok-mini" id="okAddBtn" type="button">Lưu</button>
+          <button class="btn-clear-mini" id="clearInfoBtn" type="button">Xóa</button>
+        </div>
+
+        <div id="calcView">
+          <div class="split-row">
+            <div class="col-main">
+              <label for="serviceAmt" id="serviceLabel">Tiền dịch vụ ($)</label>
+              <input type="number" id="serviceAmt" placeholder="vd: 100" min="0" step="0.01" />
+            </div>
+            <div class="col-rate">
+              <label for="servicePct" id="servicePctLabel">% Thực lãnh</label>
+              <input type="number" id="servicePct" min="0" max="100" step="1" />
+              <div class="rate-hint" id="serviceCutHint">Trừ: 0%</div>
+            </div>
+          </div>
+
+          <div class="split-row">
+            <div class="col-main">
+              <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
+              <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
+            </div>
+            <div class="col-rate">
+              <label for="tipPct" id="tipPctLabel">% Thực lãnh</label>
+              <input type="number" id="tipPct" min="0" max="100" step="1" />
+              <div class="rate-hint" id="tipCutHint">Trừ: 0%</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-save" id="saveBtn" type="button">TÍNH TIỀN & LƯU</button>
+            <button class="btn-reset-input" id="clearInputBtn" type="button">Xóa</button>
+          </div>
+        </div>
+
+        <div id="reportView" style="display:none;">
+          <div class="box-header">
+            <div class="box-title" id="reportTitle">Báo cáo tổng hợp</div>
+            <button class="btn-clear-filter" id="resetRangeBtn" type="button">Tất cả ngày</button>
+          </div>
+
+          <div class="range-grid">
+            <div>
+              <label for="fromDate" id="fromDateLabel">Từ ngày</label>
+              <input type="date" id="fromDate" />
+            </div>
+            <div>
+              <label for="toDate" id="toDateLabel">Đến ngày</label>
+              <input type="date" id="toDate" />
+            </div>
+          </div>
+
+          <div class="range-summary">
+            <div class="range-summary-top">
+              <span id="rangeScopeText">Tất cả (0 ngày)</span>
+              <span><span id="rangeNetLabel">Thực lãnh</span>: <strong class="green" id="rangeNetTotal">$0.00</strong></span>
+            </div>
+            <div class="range-summary-sub">
+              <span><span id="rangeServiceLabel">Tổng DV</span>: <strong id="rangeServiceTotal">$0.00</strong></span>
+              <span><span id="rangeTipLabel">Tổng Tip</span>: <strong id="rangeTipTotal">$0.00</strong></span>
+            </div>
+          </div>
+
+          <div id="archiveBox"></div>
         </div>
       </div>
-      <div class="meta-line" id="metaLine">Ngày: --/--/----</div>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="tabCalcBtn" type="button">Tính tiền</button>
-        <button class="tab-btn" id="tabReportBtn" type="button">Báo cáo</button>
-      </div>
-
-      <div class="add-bar" id="addBar" style="display:none;">
-        <input type="text" id="placeInput" placeholder="Tên tiệm" />
-        <input type="text" id="workerInput" placeholder="Tên thợ" />
-        <button class="btn-ok-mini" id="okAddBtn" type="button">Lưu</button>
-        <button class="btn-clear-mini" id="clearInfoBtn" type="button">Xóa</button>
-      </div>
-
-      <div id="calcView">
-        <div class="split-row">
-          <div class="col-main">
-            <label for="serviceAmt" id="serviceLabel">Tiền dịch vụ ($)</label>
-            <input type="number" id="serviceAmt" placeholder="vd: 100" min="0" step="0.01" />
+      <div class="card" id="summaryCard">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-title" id="curTitle">Lượt này</div>
+            <div class="mini-line"><span id="curPaidLabel">Khách trả:</span><span id="curPaid">$0.00</span></div>
+            <div class="mini-line"><span id="curCutLabel">Trừ:</span><span class="red" id="curCut">$0.00</span></div>
+            <div class="mini-line"><span id="curNetLabel">Thực lãnh:</span><span class="green" id="curTotalNet">$0.00</span></div>
           </div>
-          <div class="col-rate">
-            <label for="servicePct" id="servicePctLabel">% Thực lãnh</label>
-            <input type="number" id="servicePct" min="0" max="100" step="1" />
-            <div class="rate-hint" id="serviceCutHint">Trừ: 0%</div>
+          <div class="stat-box">
+            <div class="stat-title" id="dayTitle">Tổng hôm nay</div>
+            <div class="mini-line"><span id="dayServiceLabel">DV:</span><span id="dayService">$0.00</span></div>
+            <div class="mini-line"><span id="dayTipLabel">Tip:</span><span id="dayTip">$0.00</span></div>
+            <div class="mini-line"><span id="dayNetLabel">Thực lãnh:</span><span class="green" id="dayTotalNet">$0.00</span></div>
           </div>
         </div>
-
-        <div class="split-row">
-          <div class="col-main">
-            <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
-            <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
-          </div>
-          <div class="col-rate">
-            <label for="tipPct" id="tipPctLabel">% Thực lãnh</label>
-            <input type="number" id="tipPct" min="0" max="100" step="1" />
-            <div class="rate-hint" id="tipCutHint">Trừ: 0%</div>
-          </div>
-        </div>
-
-        <button class="btn-save" id="saveBtn" type="button">TÍNH TIỀN & LƯU</button>
-      </div>
-
-      <div id="reportView" style="display:none;">
-        <div class="box-header">
-          <div class="box-title" id="reportTitle">Báo cáo tổng hợp</div>
-          <button class="btn-clear-filter" id="resetRangeBtn" type="button">Tất cả ngày</button>
-        </div>
-
-        <div class="range-grid">
-          <div>
-            <label for="fromDate" id="fromDateLabel">Từ ngày</label>
-            <input type="date" id="fromDate" />
-          </div>
-          <div>
-            <label for="toDate" id="toDateLabel">Đến ngày</label>
-            <input type="date" id="toDate" />
-          </div>
-        </div>
-
-        <div class="range-summary">
-          <div class="range-summary-top">
-            <span id="rangeScopeText">Tất cả (0 ngày)</span>
-            <span><span id="rangeNetLabel">Thực lãnh</span>: <strong class="green" id="rangeNetTotal">$0.00</strong></span>
-          </div>
-          <div class="range-summary-sub">
-            <span><span id="rangeServiceLabel">Tổng DV</span>: <strong id="rangeServiceTotal">$0.00</strong></span>
-            <span><span id="rangeTipLabel">Tổng Tip</span>: <strong id="rangeTipTotal">$0.00</strong></span>
-          </div>
-        </div>
-
-        <div id="archiveBox"></div>
+        <div class="sub-note" id="curDetailNote">DV thực lãnh: $0.00 | Tip thực lãnh: $0.00</div>
       </div>
     </div>
 
-    <div class="card" id="summaryCard">
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-title" id="curTitle">Lượt này</div>
-          <div class="mini-line"><span id="curPaidLabel">Khách trả:</span><span id="curPaid">$0.00</span></div>
-          <div class="mini-line"><span id="curCutLabel">Trừ:</span><span class="red" id="curCut">$0.00</span></div>
-          <div class="mini-line"><span id="curNetLabel">Thực lãnh:</span><span class="green" id="curTotalNet">$0.00</span></div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-title" id="dayTitle">Tổng hôm nay</div>
-          <div class="mini-line"><span id="dayServiceLabel">DV:</span><span id="dayService">$0.00</span></div>
-          <div class="mini-line"><span id="dayTipLabel">Tip:</span><span id="dayTip">$0.00</span></div>
-          <div class="mini-line"><span id="dayNetLabel">Thực lãnh:</span><span class="green" id="dayTotalNet">$0.00</span></div>
-        </div>
-      </div>
-      <div class="sub-note" id="curDetailNote">DV thực lãnh: $0.00 | Tip thực lãnh: $0.00</div>
-    </div>
-
-    <div class="copyright-line" id="copyrightText">© 2026 VMAH Tech • Bản quyền phần mềm</div>
+    <div class="copyright-line" id="copyrightText">© 2026 VHMA Tech • Bản quyền phần mềm</div>
   </div>
 
   <script>
@@ -603,6 +636,7 @@
         tipLabel: "Tiền tip ($)",
         tipPlaceholder: "vd: 20",
         saveBtn: "TÍNH TIỀN & LƯU",
+        clearInputBtn: "Xóa",
         curTitle: "Lượt này",
         curPaidLabel: "Khách trả:",
         curCutLabel: "Trừ:",
@@ -639,7 +673,7 @@
         saveEditBtn: "Lưu sửa",
         enterAmountAlert: "Nhập tiền dịch vụ hoặc tiền tip trước nhé.",
         invalidEditAlert: "Tiền dịch vụ hoặc tiền tip phải lớn hơn 0.",
-        copyright: "© 2026 VMAH Tech • Bản quyền phần mềm"
+        copyright: "© 2026 VHMA Tech • Bản quyền phần mềm"
       },
       en: {
         appTitle: "Service & Tip Calculator",
@@ -659,6 +693,7 @@
         tipLabel: "Tip ($)",
         tipPlaceholder: "e.g. 20",
         saveBtn: "CALCULATE & SAVE",
+        clearInputBtn: "Clear",
         curTitle: "This Turn",
         curPaidLabel: "Paid:",
         curCutLabel: "Cut:",
@@ -695,7 +730,7 @@
         saveEditBtn: "Save edit",
         enterAmountAlert: "Please enter a service or tip amount first.",
         invalidEditAlert: "Service or tip amount must be greater than 0.",
-        copyright: "© 2026 VMAH Tech • All rights reserved"
+        copyright: "© 2026 VHMA Tech • All rights reserved"
       }
     };
 
@@ -910,6 +945,7 @@
       document.getElementById("tipAmt").placeholder = L.tipPlaceholder;
       document.getElementById("tipPctLabel").textContent = L.pctLabel;
       document.getElementById("saveBtn").textContent = L.saveBtn;
+      document.getElementById("clearInputBtn").textContent = L.clearInputBtn;
       document.getElementById("curTitle").textContent = L.curTitle;
       document.getElementById("curPaidLabel").textContent = L.curPaidLabel;
       document.getElementById("curCutLabel").textContent = L.curCutLabel;
@@ -1214,6 +1250,12 @@
       document.getElementById("placeInput").value = "";
       document.getElementById("workerInput").value = "";
       document.getElementById("addBar").style.display = "none";
+      render();
+    });
+
+    document.getElementById("clearInputBtn").addEventListener("click", () => {
+      document.getElementById("serviceAmt").value = "";
+      document.getElementById("tipAmt").value = "";
       render();
     });
 
