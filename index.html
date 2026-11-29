@@ -15,6 +15,7 @@
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --accent: #0f766e;
+      --accent-soft: #ecfdf5;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --edit-bg: #eff6ff;
@@ -25,8 +26,9 @@
     }
     body {
       margin: 0;
-      padding: 10px 12px;
+      padding: 12px;
       min-height: 100dvh;
+      font-size: 16px;
       background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
       color: var(--ink);
       display: flex;
@@ -35,7 +37,7 @@
     .wrap {
       width: 100%;
       max-width: 440px;
-      min-height: calc(100dvh - 20px);
+      min-height: calc(100dvh - 24px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -44,16 +46,16 @@
     .main-stack {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      gap: 12px;
       flex: 1;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .top-head {
       display: flex;
@@ -68,8 +70,8 @@
       min-width: 0;
     }
     .brand-logo {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--line);
@@ -78,7 +80,7 @@
     }
     h1 {
       margin: 0;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.2px;
       white-space: nowrap;
@@ -96,13 +98,13 @@
       background: var(--soft);
       color: var(--ink);
       border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11px;
+      padding: 6px 10px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
     .meta-line {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
       margin-bottom: 10px;
@@ -124,8 +126,8 @@
       background: transparent;
       color: #475569;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
+      padding: 9px 10px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -144,8 +146,8 @@
       border-radius: 10px;
     }
     .add-bar input {
-      padding: 7px 9px;
-      font-size: 13px;
+      padding: 8px 10px;
+      font-size: 15px;
       background: var(--card);
     }
     .btn-ok-mini {
@@ -153,8 +155,8 @@
       background: var(--primary);
       color: #ffffff;
       border-radius: 8px;
-      padding: 0 11px;
-      font-size: 12px;
+      padding: 0 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -164,23 +166,24 @@
       background: var(--danger-bg);
       color: var(--danger);
       border-radius: 8px;
-      padding: 0 9px;
-      font-size: 12px;
+      padding: 0 10px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
     }
     .split-row {
       display: grid;
-      grid-template-columns: 1fr 98px;
+      grid-template-columns: 1fr 102px;
       gap: 10px;
       align-items: start;
       margin-bottom: 12px;
     }
     .col-main label,
-    .col-rate label {
+    .col-rate label,
+    .range-grid label {
       display: block;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       color: #334155;
       margin-bottom: 5px;
@@ -192,7 +195,7 @@
       padding: 11px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 17px;
       background: #f8fafc;
       color: var(--ink);
     }
@@ -202,27 +205,27 @@
       background: var(--card);
     }
     .rate-hint {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
     }
-    .quick-add-row {
+    .quick-pct-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 7px;
     }
-    .btn-quick-tip {
+    .btn-quick-pct {
       border: 1px solid #bfdbfe;
       background: var(--edit-bg);
       color: var(--primary);
       border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 12px;
+      padding: 7px 2px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-quick-tip:active {
+    .btn-quick-pct:active {
       transform: scale(0.98);
     }
     .action-row {
@@ -233,12 +236,12 @@
     }
     .btn-save {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
       border-radius: 10px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.3px;
       cursor: pointer;
@@ -252,47 +255,57 @@
       border-radius: 10px;
       background: var(--soft);
       color: #334155;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-    }
-    #summaryCard {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex: 1;
     }
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 5px;
     }
-    .stat-title {
-      font-size: 12px;
+    .stat-title,
+    .box-title {
+      font-size: 14px;
       font-weight: 700;
       color: #1e3a8a;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+      margin: 0 0 2px 0;
     }
     .mini-line {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      align-items: center;
+      font-size: 15px;
       padding: 4px 0;
+      gap: 6px;
+    }
+    .mini-line span:last-child {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .net-highlight {
+      margin-top: 2px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #a7f3d0;
     }
     .sub-note {
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
       margin-top: 10px;
       padding-top: 9px;
       border-top: 1px solid var(--soft);
@@ -315,20 +328,13 @@
       margin-bottom: 10px;
       gap: 8px;
     }
-    .box-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #1e3a8a;
-      text-transform: uppercase;
-      margin: 0;
-    }
     .btn-clear-filter {
       border: 1px solid #cbd5e1;
       background: var(--soft);
       color: #334155;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 11px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -338,40 +344,38 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .range-grid label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 4px;
-    }
     .range-summary {
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: 15px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+    }
+    .range-summary strong {
+      font-size: 17px;
     }
     .range-summary-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .range-summary-sub {
-      color: #475569;
+      color: #334155;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       gap: 8px;
     }
     .day-card {
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
       background: var(--card);
     }
     .day-card:last-child {
@@ -381,33 +385,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .day-date {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 16px;
     }
     .day-badge {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
       margin-left: 4px;
     }
     .day-metrics {
-      font-size: 12px;
-      color: #334155;
+      font-size: 15px;
+      color: #1e293b;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
+    }
+    .day-metrics strong {
+      font-size: 16px;
     }
     .btn-toggle {
       border: 1px solid #bfdbfe;
       background: var(--edit-bg);
       color: var(--primary);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 600;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
     .day-details {
@@ -420,26 +427,29 @@
     }
     .entry-row {
       background: #f8fafc;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+    .entry-row strong {
+      font-size: 15px;
     }
     .entry-actions {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .btn-edit {
       border: 1px solid #bfdbfe;
       background: var(--edit-bg);
       color: var(--primary);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -447,9 +457,9 @@
       border: 1px solid #fecaca;
       background: var(--danger-bg);
       color: var(--danger);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -457,24 +467,24 @@
       background: var(--soft);
       border: 1px solid #93c5fd;
       border-radius: 8px;
-      padding: 8px;
-      font-size: 12px;
+      padding: 9px;
+      font-size: 13px;
     }
     .edit-grid {
       display: grid;
-      grid-template-columns: 1fr 76px;
+      grid-template-columns: 1fr 84px;
       gap: 6px;
       margin-bottom: 6px;
     }
     .edit-grid label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .edit-grid input {
-      padding: 6px 8px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 15px;
       background: var(--card);
     }
     .edit-btns {
@@ -486,9 +496,9 @@
       border: none;
       background: var(--accent);
       color: #ffffff;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -496,20 +506,20 @@
       border: 1px solid #cbd5e1;
       background: var(--card);
       color: #334155;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
     .empty {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       margin: 0;
     }
     .copyright-line {
       text-align: center;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
       padding: 2px 0;
       white-space: nowrap;
@@ -568,10 +578,11 @@
             <div class="col-main">
               <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
               <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
-              <div class="quick-add-row">
-                <button class="btn-quick-tip" type="button" data-add-tip="10">+$10</button>
-                <button class="btn-quick-tip" type="button" data-add-tip="20">+$20</button>
-                <button class="btn-quick-tip" type="button" data-add-tip="50">+$50</button>
+              <div class="quick-pct-row">
+                <button class="btn-quick-pct" type="button" data-tip-pct="15">15%</button>
+                <button class="btn-quick-pct" type="button" data-tip-pct="20">20%</button>
+                <button class="btn-quick-pct" type="button" data-tip-pct="25">25%</button>
+                <button class="btn-quick-pct" type="button" data-tip-pct="30">30%</button>
               </div>
             </div>
             <div class="col-rate">
@@ -625,13 +636,13 @@
             <div class="stat-title" id="curTitle">Lượt này</div>
             <div class="mini-line"><span id="curPaidLabel">Khách trả:</span><span id="curPaid">$0.00</span></div>
             <div class="mini-line"><span id="curCutLabel">Trừ:</span><span class="red" id="curCut">$0.00</span></div>
-            <div class="mini-line"><span id="curNetLabel">Thực lãnh:</span><span class="green" id="curTotalNet">$0.00</span></div>
+            <div class="mini-line net-highlight"><span id="curNetLabel">Thực lãnh:</span><span class="green" id="curTotalNet">$0.00</span></div>
           </div>
           <div class="stat-box">
             <div class="stat-title" id="dayTitle">Tổng hôm nay</div>
             <div class="mini-line"><span id="dayServiceLabel">DV:</span><span id="dayService">$0.00</span></div>
             <div class="mini-line"><span id="dayTipLabel">Tip:</span><span id="dayTip">$0.00</span></div>
-            <div class="mini-line"><span id="dayNetLabel">Thực lãnh:</span><span class="green" id="dayTotalNet">$0.00</span></div>
+            <div class="mini-line net-highlight"><span id="dayNetLabel">Thực lãnh:</span><span class="green" id="dayTotalNet">$0.00</span></div>
           </div>
         </div>
         <div class="sub-note" id="curDetailNote">DV thực lãnh: $0.00 | Tip thực lãnh: $0.00</div>
@@ -956,7 +967,7 @@
       document.getElementById("tabReportBtn").classList.toggle("active", !isCalc);
       document.getElementById("calcView").style.display = isCalc ? "block" : "none";
       document.getElementById("reportView").style.display = isCalc ? "none" : "block";
-      document.getElementById("summaryCard").style.display = isCalc ? "flex" : "none";
+      document.getElementById("summaryCard").style.display = isCalc ? "block" : "none";
     }
 
     function applyStaticTranslations() {
@@ -1241,13 +1252,13 @@
       render();
     }
 
-    document.querySelectorAll("[data-add-tip]").forEach(btn => {
+    document.querySelectorAll("[data-tip-pct]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const addVal = parseFloat(btn.getAttribute("data-add-tip")) || 0;
+        const pctVal = parseFloat(btn.getAttribute("data-tip-pct")) || 0;
+        const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
         const tipInput = document.getElementById("tipAmt");
-        const curVal = Math.max(0, parseFloat(tipInput.value) || 0);
-        const nextVal = Math.round((curVal + addVal) * 100) / 100;
-        tipInput.value = String(nextVal);
+        const calcTip = Math.round(svcVal * (pctVal / 100) * 100) / 100;
+        tipInput.value = String(calcTip);
         render();
       });
     });
