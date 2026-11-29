@@ -16,6 +16,9 @@
       --primary-hover: #1e40af;
       --accent: #0f766e;
       --accent-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-line: #fcd34d;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --edit-bg: #eff6ff;
@@ -56,6 +59,7 @@
       border-radius: 16px;
       padding: 15px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
     }
     .top-head {
       display: flex;
@@ -149,6 +153,7 @@
       padding: 8px 10px;
       font-size: 16px;
       background: var(--card);
+      min-width: 0;
     }
     .btn-ok-mini {
       border: none;
@@ -174,10 +179,14 @@
     }
     .split-row {
       display: grid;
-      grid-template-columns: 1fr 108px;
+      grid-template-columns: minmax(0, 1fr) 108px;
       gap: 10px;
       align-items: start;
       margin-bottom: 13px;
+    }
+    .col-main,
+    .col-rate {
+      min-width: 0;
     }
     .col-main label,
     .col-rate label,
@@ -192,12 +201,20 @@
     input[type="date"],
     input[type="text"] {
       width: 100%;
-      padding: 11px 12px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 18px;
+      font-size: 17px;
       background: #f8fafc;
       color: var(--ink);
+    }
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      font-size: 15px;
+      padding: 10px 8px;
     }
     input:focus {
       outline: none;
@@ -211,7 +228,7 @@
     }
     .quick-pct-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-top: 7px;
     }
@@ -225,12 +242,22 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .btn-quick-pct.smart-chip {
+      border-color: #99f6e4;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
     .btn-quick-pct:active {
       transform: scale(0.98);
     }
+    .auto-tip-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
     .action-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 8px;
       margin-top: 6px;
     }
@@ -261,7 +288,7 @@
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
     .stat-box {
@@ -273,6 +300,7 @@
       flex-direction: column;
       justify-content: flex-start;
       gap: 5px;
+      min-width: 0;
     }
     .stat-title,
     .box-title {
@@ -337,12 +365,17 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .range-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 10px;
+      width: 100%;
+    }
+    .range-grid > div {
+      min-width: 0;
     }
     .range-summary {
       background: #f8fafc;
@@ -363,6 +396,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .range-summary-sub {
       color: #334155;
@@ -370,6 +404,7 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .chart-box {
       background: #f8fafc;
@@ -409,7 +444,7 @@
     }
     .chart-canvas-wrap {
       position: relative;
-      height: 205px;
+      height: 215px;
       width: 100%;
     }
     #earningsChart {
@@ -483,10 +518,15 @@
       align-items: center;
       gap: 8px;
     }
+    .entry-row.flagged {
+      background: var(--warn-bg);
+      border-color: var(--warn-line);
+    }
     .ticket-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 3px;
       font-size: 13px;
       color: #475569;
@@ -494,6 +534,15 @@
     .ticket-tag {
       background: #e0e7ff;
       color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .ticket-warn {
+      background: #fef3c7;
+      color: var(--warn);
+      border: 1px solid #fcd34d;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
@@ -540,7 +589,7 @@
     }
     .edit-grid {
       display: grid;
-      grid-template-columns: 1fr 86px;
+      grid-template-columns: minmax(0, 1fr) 86px;
       gap: 6px;
       margin-bottom: 6px;
     }
@@ -647,11 +696,12 @@
               <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
               <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
               <div class="quick-pct-row">
+                <button class="btn-quick-pct smart-chip" id="smartTipBtn" type="button" data-tip-mode="avg">Auto</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="15">15%</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="20">20%</button>
                 <button class="btn-quick-pct" type="button" data-tip-pct="25">25%</button>
-                <button class="btn-quick-pct" type="button" data-tip-pct="30">30%</button>
               </div>
+              <div class="auto-tip-hint" id="autoTipHint">Tự gợi ý tip theo lịch sử: --%</div>
             </div>
             <div class="col-rate">
               <label for="tipPct" id="tipPctLabel">% Thực lãnh</label>
@@ -767,6 +817,10 @@
         cutPrefix: "Trừ",
         tipLabel: "Tiền tip ($)",
         tipPlaceholder: "vd: 20",
+        autoTipHint: (pct) =>
+          pct !== null
+            ? `Tự tính tip theo lịch sử của bạn: ${pct}% trên tiền DV`
+            : "Tự tính tip: chưa đủ dữ liệu lịch sử (dùng 20%)",
         saveBtn: "TÍNH TIỀN & LƯU",
         clearInputBtn: "Xóa",
         curTitle: "Lượt này",
@@ -795,6 +849,8 @@
         turnsSuffix: "ticket",
         ticketPrefix: "Ticket",
         noTimeLabel: "Giờ: --:--",
+        zeroTipFlag: "Tip $0",
+        outlierFlag: "Lệch ngày",
         viewBtn: "Xem",
         hideBtn: "Ẩn",
         svcShort: "DV",
@@ -829,6 +885,10 @@
         cutPrefix: "Cut",
         tipLabel: "Tip ($)",
         tipPlaceholder: "e.g. 20",
+        autoTipHint: (pct) =>
+          pct !== null
+            ? `Auto tip from your history: ${pct}% of service`
+            : "Auto tip: not enough history yet (uses 20%)",
         saveBtn: "CALCULATE & SAVE",
         clearInputBtn: "Clear",
         curTitle: "This Turn",
@@ -857,6 +917,8 @@
         turnsSuffix: "tickets",
         ticketPrefix: "Ticket",
         noTimeLabel: "Time: --:--",
+        zeroTipFlag: "$0 Tip",
+        outlierFlag: "Check amt",
         viewBtn: "View",
         hideBtn: "Hide",
         svcShort: "Svc",
@@ -885,6 +947,52 @@
 
     function tText() {
       return I18N[currentLang] || I18N.vi;
+    }
+
+    function roundCents(n) {
+      return Math.round((Number(n) || 0) * 100) / 100;
+    }
+
+    function calcEntryNet(service, tip, servicePct, tipPct) {
+      const sNet = roundCents((Number(service) || 0) * ((Number(servicePct) || 0) / 100));
+      const tNet = roundCents((Number(tip) || 0) * ((Number(tipPct) || 0) / 100));
+      return {
+        sNet,
+        tNet,
+        net: roundCents(sNet + tNet)
+      };
+    }
+
+    function computeLearnedTipPct(allRows) {
+      const validRatios = (allRows || [])
+        .filter(r => (Number(r.service) || 0) > 0 && (Number(r.tip) || 0) > 0)
+        .slice(0, 20)
+        .map(r => ((Number(r.tip) || 0) / (Number(r.service) || 1)) * 100)
+        .filter(p => p > 0 && p <= 100);
+
+      if (!validRatios.length) return null;
+      const sum = validRatios.reduce((acc, v) => acc + v, 0);
+      return Math.round((sum / validRatios.length) * 10) / 10;
+    }
+
+    function detectTicketFlags(item, allDayItems) {
+      const flags = [];
+      const svc = Number(item.service) || 0;
+      const tip = Number(item.tip) || 0;
+
+      if (svc > 0 && tip === 0) {
+        flags.push("zeroTip");
+      }
+
+      if (allDayItems && allDayItems.length >= 3) {
+        const avgSvc =
+          allDayItems.reduce((acc, x) => acc + (Number(x.service) || 0), 0) / allDayItems.length;
+        if (avgSvc > 0 && (svc >= avgSvc * 2.5 || svc <= avgSvc * 0.3)) {
+          flags.push("outlier");
+        }
+      }
+
+      return flags;
     }
 
     function openDurableDB() {
@@ -949,7 +1057,7 @@
     }
 
     function money(n) {
-      return `$${(Number(n) || 0).toFixed(2)}`;
+      return `$${roundCents(n).toFixed(2)}`;
     }
 
     function fixPct(val, fallback) {
@@ -1118,12 +1226,17 @@
       document.getElementById("copyrightText").textContent = L.copyright;
     }
 
+    function shortBarMoney(v) {
+      const n = roundCents(v);
+      return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
+    }
+
     function drawEarningsChart(dayGroups) {
       const canvas = document.getElementById("earningsChart");
       if (!canvas) return;
       const wrap = canvas.parentElement;
       const cssWidth = Math.max(240, wrap ? wrap.clientWidth : 340);
-      const cssHeight = 205;
+      const cssHeight = 215;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(cssWidth * dpr);
@@ -1141,8 +1254,8 @@
         dayGroups && dayGroups.length > 0
           ? [...dayGroups].reverse().slice(-7).map(g => ({
               label: g.date.slice(0, 5),
-              work: Number(g.totalService) || 0,
-              tip: Number(g.totalTip) || 0
+              work: roundCents(g.totalService),
+              tip: roundCents(g.totalTip)
             }))
           : [{ label: todayStr().slice(0, 5), work: 0, tip: 0 }];
 
@@ -1154,7 +1267,7 @@
 
       const padLeft = 44;
       const padRight = 10;
-      const padTop = 12;
+      const padTop = 22;
       const padBottom = 28;
       const plotW = Math.max(80, cssWidth - padLeft - padRight);
       const plotH = Math.max(60, cssHeight - padTop - padBottom);
@@ -1184,9 +1297,6 @@
       const barW = Math.min(22, Math.max(10, (slotW - 14) / 2));
       const gap = 4;
 
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-
       points.forEach((pt, idx) => {
         const centerX = padLeft + slotW * (idx + 0.5);
         const workH = (pt.work / maxVal) * plotH;
@@ -1206,6 +1316,17 @@
         ctx.roundRect(tipX, tipY, barW, Math.max(tipH, 2), [4, 4, 0, 0]);
         ctx.fill();
 
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.font = "700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillStyle = "#1d4ed8";
+        ctx.fillText(shortBarMoney(pt.work), workX + barW / 2, Math.max(padTop - 2, workY - 2));
+
+        ctx.fillStyle = "#0f766e";
+        ctx.fillText(shortBarMoney(pt.tip), tipX + barW / 2, Math.max(padTop - 2, tipY - 2));
+
+        ctx.font = "600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.textBaseline = "top";
         ctx.fillStyle = "#1e293b";
         ctx.fillText(pt.label, centerX, padTop + plotH + 6);
       });
@@ -1224,6 +1345,13 @@
       const pct = currentPct();
       savePct(pct);
 
+      const allRows = loadEntries();
+      const learnedTipPct = computeLearnedTipPct(allRows);
+      const effectiveAutoTipPct = learnedTipPct !== null ? learnedTipPct : 20;
+      document.getElementById("smartTipBtn").textContent =
+        learnedTipPct !== null ? `${learnedTipPct}%` : "Auto";
+      document.getElementById("autoTipHint").textContent = L.autoTipHint(learnedTipPct);
+
       const sCutPct = 100 - pct.servicePct;
       const tCutPct = 100 - pct.tipPct;
 
@@ -1233,30 +1361,28 @@
       const s = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
       const t = Math.max(0, parseFloat(document.getElementById("tipAmt").value) || 0);
 
-      const sNet = s * (pct.servicePct / 100);
-      const sCut = s * (sCutPct / 100);
-      const tNet = t * (pct.tipPct / 100);
-      const tCut = t * (tCutPct / 100);
-      const paid = s + t;
-      const cutTotal = sCut + tCut;
-      const totalNet = sNet + tNet;
+      const curCalc = calcEntryNet(s, t, pct.servicePct, pct.tipPct);
+      const sCut = roundCents(s - curCalc.sNet);
+      const tCut = roundCents(t - curCalc.tNet);
+      const paid = roundCents(s + t);
+      const cutTotal = roundCents(sCut + tCut);
 
       document.getElementById("curPaid").textContent = money(paid);
       document.getElementById("curCut").textContent = money(cutTotal);
-      document.getElementById("curTotalNet").textContent = money(totalNet);
+      document.getElementById("curTotalNet").textContent = money(curCalc.net);
       document.getElementById("curDetailNote").textContent =
-        `${L.detailServiceShort} (${pct.servicePct}%): ${money(sNet)} | ${L.detailTipShort} (${pct.tipPct}%): ${money(tNet)}`;
+        `${L.detailServiceShort} (${pct.servicePct}%): ${money(curCalc.sNet)} | ${L.detailTipShort} (${pct.tipPct}%): ${money(curCalc.tNet)}`;
 
-      const allRows = loadEntries();
       const todayRows = allRows.filter(x => x.date === today);
       let sumS = 0, sumT = 0, sumTodayNet = 0;
 
       todayRows.forEach(x => {
         const sp = typeof x.servicePct === "number" ? x.servicePct : pct.servicePct;
         const tp = typeof x.tipPct === "number" ? x.tipPct : pct.tipPct;
-        sumS += x.service;
-        sumT += x.tip;
-        sumTodayNet += x.service * (sp / 100) + x.tip * (tp / 100);
+        const itemCalc = calcEntryNet(x.service, x.tip, sp, tp);
+        sumS = roundCents(sumS + (Number(x.service) || 0));
+        sumT = roundCents(sumT + (Number(x.tip) || 0));
+        sumTodayNet = roundCents(sumTodayNet + itemCalc.net);
       });
 
       document.getElementById("dayService").textContent = money(sumS);
@@ -1287,11 +1413,11 @@
       filteredRows.forEach(x => {
         const sp = typeof x.servicePct === "number" ? x.servicePct : pct.servicePct;
         const tp = typeof x.tipPct === "number" ? x.tipPct : pct.tipPct;
-        const net = x.service * (sp / 100) + x.tip * (tp / 100);
+        const itemCalc = calcEntryNet(x.service, x.tip, sp, tp);
 
-        rangeService += x.service;
-        rangeTip += x.tip;
-        rangeNet += net;
+        rangeService = roundCents(rangeService + (Number(x.service) || 0));
+        rangeTip = roundCents(rangeTip + (Number(x.tip) || 0));
+        rangeNet = roundCents(rangeNet + itemCalc.net);
 
         if (!groupsMap.has(x.date)) {
           groupsMap.set(x.date, {
@@ -1303,10 +1429,10 @@
           });
         }
         const g = groupsMap.get(x.date);
-        g.totalService += x.service;
-        g.totalTip += x.tip;
-        g.totalNet += net;
-        g.items.push({ ...x, sp, tp, net });
+        g.totalService = roundCents(g.totalService + (Number(x.service) || 0));
+        g.totalTip = roundCents(g.totalTip + (Number(x.tip) || 0));
+        g.totalNet = roundCents(g.totalNet + itemCalc.net);
+        g.items.push({ ...x, sp, tp, net: itemCalc.net });
       });
 
       const dayGroups = Array.from(groupsMap.values())
@@ -1315,7 +1441,8 @@
           const orderedAsc = [...g.items].sort((a, b) => Number(a.id) - Number(b.id));
           const numberedAsc = orderedAsc.map((it, idx) => ({
             ...it,
-            ticketNo: idx + 1
+            ticketNo: idx + 1,
+            flags: detectTicketFlags(it, orderedAsc)
           }));
           return {
             ...g,
@@ -1347,12 +1474,21 @@
                   ${g.items
                     .map(it => {
                       const timeText = it.time ? it.time : L.noTimeLabel;
+                      const isFlagged = Array.isArray(it.flags) && it.flags.length > 0;
+                      const badgesHtml = (it.flags || [])
+                        .map(fl => {
+                          const label = fl === "zeroTip" ? L.zeroTipFlag : L.outlierFlag;
+                          return `<span class="ticket-warn">${label}</span>`;
+                        })
+                        .join("");
+
                       if (editingId === it.id) {
                         return `
                           <div class="edit-box">
                             <div class="ticket-meta">
                               <span class="ticket-tag">${L.ticketPrefix} #${it.ticketNo}</span>
                               <span class="ticket-time">${timeText}</span>
+                              ${badgesHtml}
                             </div>
                             <div class="edit-grid">
                               <div>
@@ -1382,11 +1518,12 @@
                         `;
                       }
                       return `
-                        <div class="entry-row">
+                        <div class="entry-row ${isFlagged ? "flagged" : ""}">
                           <div>
                             <div class="ticket-meta">
                               <span class="ticket-tag">${L.ticketPrefix} #${it.ticketNo}</span>
                               <span class="ticket-time">${timeText}</span>
+                              ${badgesHtml}
                             </div>
                             <div><strong>${L.svcShort} ${money(it.service)}</strong> (${it.sp}%) + <strong>${L.tipShort} ${money(it.tip)}</strong> (${it.tp}%)</div>
                             <div>${L.netShort}: <strong class="green">${money(it.net)}</strong></div>
@@ -1428,6 +1565,8 @@
       if (activeTab === "report") {
         requestAnimationFrame(() => drawEarningsChart(dayGroups));
       }
+
+      window.__effectiveAutoTipPct = effectiveAutoTipPct;
     }
 
     function toggleDay(dateStr) {
@@ -1469,6 +1608,9 @@
           : item
       );
       saveEntries(updated);
+      savePct({ servicePct: sp, tipPct: tp });
+      document.getElementById("servicePct").value = sp;
+      document.getElementById("tipPct").value = tp;
       editingId = null;
       render();
     }
@@ -1485,10 +1627,19 @@
         const pctVal = parseFloat(btn.getAttribute("data-tip-pct")) || 0;
         const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
         const tipInput = document.getElementById("tipAmt");
-        const calcTip = Math.round(svcVal * (pctVal / 100) * 100) / 100;
+        const calcTip = roundCents(svcVal * (pctVal / 100));
         tipInput.value = String(calcTip);
         render();
       });
+    });
+
+    document.getElementById("smartTipBtn").addEventListener("click", () => {
+      const pctVal = Number(window.__effectiveAutoTipPct) || 20;
+      const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
+      const tipInput = document.getElementById("tipAmt");
+      const calcTip = roundCents(svcVal * (pctVal / 100));
+      tipInput.value = String(calcTip);
+      render();
     });
 
     document.getElementById("tabCalcBtn").addEventListener("click", () => {
@@ -1569,6 +1720,7 @@
       });
 
       saveEntries(list);
+      savePct(pct);
       document.getElementById("serviceAmt").value = "";
       document.getElementById("tipAmt").value = "";
       render();
