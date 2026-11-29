@@ -25,9 +25,9 @@
     }
     body {
       margin: 0;
-      padding: 14px 12px;
+      padding: 10px 12px;
       min-height: 100dvh;
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
       color: var(--ink);
       display: flex;
       justify-content: center;
@@ -35,17 +35,17 @@
     .wrap {
       width: 100%;
       max-width: 440px;
-      min-height: calc(100dvh - 28px);
+      min-height: calc(100dvh - 20px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .main-stack {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       flex: 1;
     }
     .card {
@@ -175,7 +175,7 @@
       grid-template-columns: 1fr 98px;
       gap: 10px;
       align-items: start;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .col-main label,
     .col-rate label {
@@ -183,15 +183,15 @@
       font-size: 12px;
       font-weight: 600;
       color: #334155;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     input[type="number"],
     input[type="date"],
     input[type="text"] {
       width: 100%;
-      padding: 10px 11px;
+      padding: 11px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 15px;
       background: #f8fafc;
       color: var(--ink);
@@ -204,17 +204,36 @@
     .rate-hint {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 4px;
+    }
+    .quick-add-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .btn-quick-tip {
+      border: 1px solid #bfdbfe;
+      background: var(--edit-bg);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-quick-tip:active {
+      transform: scale(0.98);
     }
     .action-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .btn-save {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 10px;
       background: var(--primary);
@@ -228,7 +247,7 @@
       background: var(--primary-hover);
     }
     .btn-reset-input {
-      padding: 0 13px;
+      padding: 0 14px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       background: var(--soft);
@@ -237,16 +256,26 @@
       font-weight: 700;
       cursor: pointer;
     }
+    #summaryCard {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      flex: 1;
     }
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 11px;
-      padding: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .stat-title {
       font-size: 12px;
@@ -259,13 +288,13 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      padding: 3px 0;
+      padding: 4px 0;
     }
     .sub-note {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 9px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--soft);
       white-space: nowrap;
       overflow: hidden;
@@ -482,7 +511,7 @@
       text-align: center;
       font-size: 11px;
       color: var(--muted);
-      padding: 4px 0 2px 0;
+      padding: 2px 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -539,6 +568,11 @@
             <div class="col-main">
               <label for="tipAmt" id="tipLabel">Tiền tip ($)</label>
               <input type="number" id="tipAmt" placeholder="vd: 20" min="0" step="0.01" />
+              <div class="quick-add-row">
+                <button class="btn-quick-tip" type="button" data-add-tip="10">+$10</button>
+                <button class="btn-quick-tip" type="button" data-add-tip="20">+$20</button>
+                <button class="btn-quick-tip" type="button" data-add-tip="50">+$50</button>
+              </div>
             </div>
             <div class="col-rate">
               <label for="tipPct" id="tipPctLabel">% Thực lãnh</label>
@@ -922,7 +956,7 @@
       document.getElementById("tabReportBtn").classList.toggle("active", !isCalc);
       document.getElementById("calcView").style.display = isCalc ? "block" : "none";
       document.getElementById("reportView").style.display = isCalc ? "none" : "block";
-      document.getElementById("summaryCard").style.display = isCalc ? "block" : "none";
+      document.getElementById("summaryCard").style.display = isCalc ? "flex" : "none";
     }
 
     function applyStaticTranslations() {
@@ -1206,6 +1240,17 @@
       saveEntries(next);
       render();
     }
+
+    document.querySelectorAll("[data-add-tip]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const addVal = parseFloat(btn.getAttribute("data-add-tip")) || 0;
+        const tipInput = document.getElementById("tipAmt");
+        const curVal = Math.max(0, parseFloat(tipInput.value) || 0);
+        const nextVal = Math.round((curVal + addVal) * 100) / 100;
+        tipInput.value = String(nextVal);
+        render();
+      });
+    });
 
     document.getElementById("tabCalcBtn").addEventListener("click", () => {
       activeTab = "calc";
