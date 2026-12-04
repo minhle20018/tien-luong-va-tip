@@ -1400,7 +1400,7 @@
         g.totalService = roundCents(g.totalService + (Number(x.service) || 0));
         g.totalTip = roundCents(g.totalTip + (Number(x.tip) || 0));
         g.totalNet = roundCents(g.totalNet + itemCalc.net);
-        g.items.push({ ...x, sp, tp, net: itemCalc.net });
+        g.items.push({ ...x, sp, tp, sNet: itemCalc.sNet, tNet: itemCalc.tNet, net: itemCalc.net });
       });
 
       const dayGroups = Array.from(groupsMap.values())
@@ -1493,7 +1493,7 @@
                               <span class="ticket-time">${timeText}</span>
                               ${badgesHtml}
                             </div>
-                            <div><strong>${L.svcShort} ${money(it.service)}</strong> (${it.sp}%) + <strong>${L.tipShort} ${money(it.tip)}</strong> (${it.tp}%)</div>
+                            <div><strong>${L.svcShort} ${money(it.service)}</strong> (${it.sp}% → ${money(it.sNet)}) + <strong>${L.tipShort} ${money(it.tip)}</strong> (${it.tp}% → ${money(it.tNet)})</div>
                             <div>${L.netShort}: <strong class="green">${money(it.net)}</strong></div>
                           </div>
                           <div class="entry-actions">
