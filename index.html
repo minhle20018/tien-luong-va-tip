@@ -241,6 +241,7 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .btn-quick-pct:active {
       transform: scale(0.98);
@@ -1588,12 +1589,14 @@
     }
 
     document.querySelectorAll("[data-tip-pct]").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
         const pctVal = parseFloat(btn.getAttribute("data-tip-pct")) || 0;
         const svcVal = Math.max(0, parseFloat(document.getElementById("serviceAmt").value) || 0);
-        if (svcVal <= 0) return;
         const tipInput = document.getElementById("tipAmt");
-        tipInput.value = String(roundCents(svcVal * (pctVal / 100)));
+        const calculatedTip = roundCents(svcVal * (pctVal / 100));
+        tipInput.value = calculatedTip > 0 ? String(calculatedTip) : "0";
+        tipInput.dispatchEvent(new Event("input", { bubbles: true }));
         render();
       });
     });
@@ -1689,7 +1692,9 @@
     });
 
     ["serviceAmt", "servicePct", "tipAmt", "tipPct", "fromDate", "toDate"].forEach(id => {
-      document.getElementById(id).addEventListener("input", render);
+      const el = document.getElementById(id);
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
     });
 
     window.addEventListener("resize", () => {
